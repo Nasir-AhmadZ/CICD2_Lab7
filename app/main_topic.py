@@ -2,11 +2,17 @@ from fastapi import FastAPI
 import aio_pika
 import json
 import os
+from dotenv import load_dotenv
+load_dotenv()
+
+RABBIT_URL = os.getenv("RABBIT_URL")
+if not RABBIT_URL:
+    raise RuntimeError("RABBIT_URL is not set. Export it or add it to .env.")
 
 app = FastAPI()
 
 EXCHANGE_NAME = "events_topic"
-RABBIT_URL = os.getenv("RABBIT_URL")
+
 
 
 async def get_exchange():
