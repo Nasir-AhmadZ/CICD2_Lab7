@@ -2,6 +2,7 @@ import aio_pika
 import asyncio
 import json
 import os
+from dotenv import load_dotenv
 load_dotenv()  # optional, if you keep a .env file in the project
 
 RABBIT_URL = os.getenv("RABBIT_URL")
