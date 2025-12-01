@@ -2,11 +2,14 @@ from fastapi import FastAPI
 import aio_pika
 import os
 import json
+from dotenv import load_dotenv
+load_dotenv()
 
+RABBIT_URL = os.getenv("RABBIT_URL")
+if not RABBIT_URL:
+    raise RuntimeError("RABBIT_URL is not set. Export it or add it to .env.")
 app = FastAPI()
 
-# Loaded from .env.rabbit (in Codespaces) or from container env (in Docker)
-RABBIT_URL = os.getenv("RABBIT_URL")
 
 
 @app.post("/order")

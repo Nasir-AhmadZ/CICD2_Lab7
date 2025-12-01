@@ -2,8 +2,12 @@ import aio_pika
 import asyncio
 import json
 import os
+from dotenv import load_dotenv
+load_dotenv()  # optional, if you keep a .env file in the project
 
 RABBIT_URL = os.getenv("RABBIT_URL")
+if not RABBIT_URL:
+    raise RuntimeError("RABBIT_URL is not set. Export it (e.g. export RABBIT_URL='amqps://user:pass@host/vhost') or load your .env.")
 
 
 async def main():
@@ -20,7 +24,9 @@ async def main():
     async with queue.iterator() as q:
         async for message in q:
             async with message.process():
-                data = json.loads(message.body)
+                # Ensure the body is bytes (handles bytes or memoryview) and decode to str
+                body_bytes = bytes(message.body)
+                data = json.loads(body_bytes.decode("utf-8"))
                 print("Received:", data)
 
 
